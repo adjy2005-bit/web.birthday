@@ -32,7 +32,95 @@
             cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' style='font-size:24px'><text y='20'>💖</text></svg>"), auto;
         }
 
-        /* Latar Belakang & Jejak Kursor */
+        /* ================= CSS LAYAR KUNCI (TIME LOCK) ================= */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999999;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .lock-content {
+            background: var(--card-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .lock-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: floatingLock 3s ease-in-out infinite;
+        }
+
+        @keyframes floatingLock {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        #lock-screen h2 {
+            font-family: var(--font-heading);
+            color: var(--e5989b);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--blush-pink), var(--rose-gold));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        #lock-screen p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--rose-gold);
+            padding: 15px 10px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--blush-pink);
+        }
+
+        .time-box small {
+            display: block;
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        @media screen and (max-width: 480px) {
+            .countdown-container { gap: 10px; }
+            .time-box { min-width: 60px; padding: 10px 5px; }
+            .time-box span { font-size: 1.5rem; }
+        }
+
+        /* ================= CSS WEBSITE UTAMA ================= */
         #fireworks-canvas, #love-trail-container, #floating-bg-container {
             position: fixed;
             top: 0; left: 0;
@@ -72,7 +160,6 @@
             z-index: 1000;
         }
 
-        /* Wadah Khusus Tombol Awal */
         #button-wrapper {
             position: fixed;
             top: 0; left: 0;
@@ -85,7 +172,6 @@
             backdrop-filter: blur(5px);
         }
 
-        /* Tombol Utama (Buka Hadiah & Klik Ini Sayang) */
         .start-button {
             padding: 15px 45px;
             font-size: 1.3rem;
@@ -118,7 +204,6 @@
             transform: translateY(0);
         }
 
-        /* Judul (Hero) */
         .hero-section { text-align: center; padding: 12vh 0 8vh; }
         .hero-section h1 {
             font-family: var(--font-heading);
@@ -139,7 +224,6 @@
             margin-top: 15px;
         }
 
-        /* Media */
         .media-section { margin-top: 20px; }
         .media-section h2 { text-align: center; font-family: var(--font-heading); font-size: 2.8rem; color: var(--rose-gold); margin-bottom: 40px; }
         .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 40px; }
@@ -169,13 +253,11 @@
 
         .footer { text-align: center; margin-top: 50px; padding: 20px; color: rgba(255, 255, 255, 0.3); font-size: 0.9rem; }
 
-        /* Khusus Kejutan Akhir */
         .special-action-section {
             text-align: center;
             margin: 60px 0 30px;
         }
         
-        /* Menyembunyikan video asli di balik layar sebelum diklik */
         #special-video {
             display: none;
             width: 100%;
@@ -195,85 +277,147 @@
 </head>
 <body>
 
-    <!-- Latar Belakang Animasi -->
-    <div id="floating-bg-container"></div>
-    <canvas id="fireworks-canvas"></canvas>
-    <div id="love-trail-container"></div>
-    
-    <!-- Audio Lagu -->
-    <audio id="bg-music" src="ytmp3free.cc_hari-ini-hari-ulang-tahunmu-youtubemp3free.org.mp3" loop></audio>
-
-    <!-- WADAH TOMBOL AWAL -->
-    <div id="button-wrapper">
-        <button class="start-button" onclick="mulaiKejutan()">Open Your Surprise 🎁</button>
-    </div>
-
-    <div class="container">
-        <div id="main-content" style="display: none;">
+    <!-- ============================================== -->
+    <!-- LAYAR KUNCI (TIME LOCK SCREEN) -->
+    <!-- ============================================== -->
+    <div id="lock-screen">
+        <div class="lock-content">
+            <div class="lock-icon">🔒</div>
+            <h2>Sstt... Belum Waktunya!</h2>
+            <p>Kejutan ini baru bisa dibuka pada tanggal <br><strong>21 Februari 2027</strong>.</p>
             
-            <header class="hero-section reveal">
-                <h1>❤️Happy 22nd Birthday❤️</h1>
-                <p>❤️To Asri Dewi my pacar❤️</p>
-            </header>
-
-            <section class="media-section">
-                <h2 class="reveal">Our Memories</h2>
-                
-                <div class="photo-grid">
-                    <div class="media-card reveal"><img src="p1.jpg" alt="Foto 1" class="media-item"></div>
-                    <div class="media-card reveal"><img src="p2.jpg" alt="Foto 2" class="media-item"></div>
-                    <div class="media-card reveal"><img src="p3.jpg" alt="Foto 3" class="media-item"></div>
-                    <div class="media-card reveal"><img src="p4.jpg" alt="Foto 4" class="media-item"></div>
-                    <div class="media-card reveal"><img src="p5.jpg" alt="Foto 5" class="media-item"></div>
-                    <div class="media-card reveal"><img src="p6.jpg" alt="Foto 6" class="media-item"></div>
+            <div class="countdown-container">
+                <div class="time-box">
+                    <span id="cd-days">00</span>
+                    <small>Hari</small>
                 </div>
-
-                <div class="video-grid">
-                    <div class="media-card reveal">
-                        <video class="media-item" autoplay muted loop playsinline><source src="vi1.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="media-card reveal">
-                        <video class="media-item" autoplay muted loop playsinline><source src="vi2.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="media-card reveal">
-                        <video class="media-item" autoplay muted loop playsinline><source src="vi3.mp4" type="video/mp4"></video>
-                    </div>
+                <div class="time-box">
+                    <span id="cd-hours">00</span>
+                    <small>Jam</small>
                 </div>
-            </section>
-
-            <section class="long-message-section reveal">
-                <h2>Untukmu Sayang...</h2>
-                <p>
-                    Selamat ulang tahun yang ke-22 sayanggkuuuu❤️. Hari ini adalah pengingat betapa beruntungnya dunia ini memilikimu, dan betapa jauh lebih beruntungnya aku bisa berada di sisi kamu sayangg. Melihatmu bertumbuh, tertawa, dan melewati segala hal sejauh ini adalah hal paling menyenangkan di hidup aku.
-                </p>
-                <p>
-                    Tahun demi tahun mungkin akan terus berganti, angka usiamu akan bertambah, tapi cintaku padamu akan selalu menemukan cara untuk tumbuh menjadi lebih besar dari sebelumnya. Semoga di usia kamu yang baru ini, setiap doa yang kamu langitkan perlahan dikabulkan. Semoga bahagia selalu mengiringi langkahmu.
-                </p>
-                <p>
-                    Aku akan selalu ada menjadi pacar terbaik kamu, pendukung utamamu, dan tempatmu pulang kapanpun kamu merasa lelah. Terima kasih sudah menjadi sosok yang luar biasa.
-                </p>
-                <p>I love you more than words can say❤️❤️❤️❤️❤️
-
-                </p>
-            </section>
-
-            <!-- TOMBOL KEJUTAN AKHIR -->
-            <section class="special-action-section reveal">
-                <button id="special-btn" class="start-button" style="margin: 0 auto;">klik ini sayangg 🎬</button>
-                
-                <!-- Video ini akan otomatis fullscreen saat tombol di atas diklik -->
-                <!-- GANTI "video-kejutan.mp4" DENGAN NAMA VIDEO FULLSCREEN ANDA -->
-                <video id="special-video" src="2026-11-29-213801194.mp4" controls playsinline></video>
-            </section>
-
-            <footer class="footer reveal">
-                <p>Crafted with endless ❤️ by Adjy</p>
-            </footer>
+                <div class="time-box">
+                    <span id="cd-minutes">00</span>
+                    <small>Menit</small>
+                </div>
+                <div class="time-box">
+                    <span id="cd-seconds">00</span>
+                    <small>Detik</small>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- ============================================== -->
+    <!-- WADAH WEBSITE UTAMA (AWALNYA DISEMBUNYIKAN) -->
+    <!-- ============================================== -->
+    <div id="website-content" style="display: none;">
+        
+        <!-- Latar Belakang Animasi -->
+        <div id="floating-bg-container"></div>
+        <canvas id="fireworks-canvas"></canvas>
+        <div id="love-trail-container"></div>
+        
+        <!-- Audio Lagu -->
+        <audio id="bg-music" src="ytmp3free.cc_hari-ini-hari-ulang-tahunmu-youtubemp3free.org.mp3" loop></audio>
+
+        <!-- WADAH TOMBOL AWAL -->
+        <div id="button-wrapper">
+            <button class="start-button" onclick="mulaiKejutan()">Open Your Surprise 🎁</button>
+        </div>
+
+        <div class="container">
+            <div id="main-content" style="display: none;">
+                
+                <header class="hero-section reveal">
+                    <h1>❤️Happy 22nd Birthday❤️</h1>
+                    <p>❤️To Asri Dewi my pacar❤️</p>
+                </header>
+
+                <section class="media-section">
+                    <h2 class="reveal">Our Memories</h2>
+                    
+                    <div class="photo-grid">
+                        <div class="media-card reveal"><img src="p1.jpg" alt="Foto 1" class="media-item"></div>
+                        <div class="media-card reveal"><img src="p2.jpg" alt="Foto 2" class="media-item"></div>
+                        <div class="media-card reveal"><img src="p3.jpg" alt="Foto 3" class="media-item"></div>
+                        <div class="media-card reveal"><img src="p4.jpg" alt="Foto 4" class="media-item"></div>
+                        <div class="media-card reveal"><img src="p5.jpg" alt="Foto 5" class="media-item"></div>
+                        <div class="media-card reveal"><img src="p6.jpg" alt="Foto 6" class="media-item"></div>
+                    </div>
+
+                    <div class="video-grid">
+                        <div class="media-card reveal">
+                            <video class="media-item" autoplay muted loop playsinline><source src="vi1.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card reveal">
+                            <video class="media-item" autoplay muted loop playsinline><source src="vi2.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="media-card reveal">
+                            <video class="media-item" autoplay muted loop playsinline><source src="vi3.mp4" type="video/mp4"></video>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="long-message-section reveal">
+                    <h2>Untukmu Sayang...</h2>
+                    <p>
+                        Selamat ulang tahun yang ke-22 sayanggkuuuu❤️. Hari ini adalah pengingat betapa beruntungnya dunia ini memilikimu, dan betapa jauh lebih beruntungnya aku bisa berada di sisi kamu sayangg. Melihatmu bertumbuh, tertawa, dan melewati segala hal sejauh ini adalah hal paling menyenangkan di hidup aku.
+                    </p>
+                    <p>
+                        Tahun demi tahun mungkin akan terus berganti, angka usiamu akan bertambah, tapi cintaku padamu akan selalu menemukan cara untuk tumbuh menjadi lebih besar dari sebelumnya. Semoga di usia kamu yang baru ini, setiap doa yang kamu langitkan perlahan dikabulkan. Semoga bahagia selalu mengiringi langkahmu.
+                    </p>
+                    <p>
+                        Aku akan selalu ada menjadi pacar terbaik kamu, pendukung utamamu, dan tempatmu pulang kapanpun kamu merasa lelah. Terima kasih sudah menjadi sosok yang luar biasa.
+                    </p>
+                    <p>I love you more than words can say❤️❤️❤️❤️❤️
+                    </p>
+                </section>
+
+                <!-- TOMBOL KEJUTAN AKHIR -->
+                <section class="special-action-section reveal">
+                    <button id="special-btn" class="start-button" style="margin: 0 auto;">klik ini sayangg 🎬</button>
+                    <video id="special-video" src="2026-11-29-213801194.mp4" controls playsinline></video>
+                </section>
+
+                <footer class="footer reveal">
+                    <p>Crafted with endless ❤️ by Adjy</p>
+                </footer>
+            </div>
+        </div>
+    </div> <!-- Akhir dari #website-content -->
+
     <script>
         /* ================= JAVASCRIPT (LOGIKA & ANIMASI) ================= */
+
+        // ==============================================
+        // 0. LOGIKA TIME LOCK & COUNTDOWN
+        // ==============================================
+        const targetDate = new Date(2027, 1, 21, 0, 0, 0).getTime(); // 21 Februari 2027 pukul 00:00:00
+
+        const countdownTimer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                clearInterval(countdownTimer);
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("website-content").style.display = "block";
+            } else {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("cd-days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("cd-hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("cd-minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("cd-seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }
+        }, 1000);
+
+        // ==============================================
+        // LOGIKA WEBSITE UTAMA
+        // ==============================================
 
         // 1. FUNGSI KLIK TOMBOL AWAL
         function mulaiKejutan() {
@@ -293,48 +437,37 @@
         const bgMusic = document.getElementById('bg-music');
 
         specialBtn.addEventListener('click', function() {
-            // Matikan lagu latar sementara agar tidak tabrakan suara
             if (bgMusic) bgMusic.pause();
-
-            // Tampilkan video secara sistem (agar bisa di-fullscreen)
             specialVideo.style.display = 'block';
 
-            // Memaksa video masuk ke mode Fullscreen (Layar Penuh)
             if (specialVideo.requestFullscreen) {
                 specialVideo.requestFullscreen();
-            } else if (specialVideo.webkitRequestFullscreen) { /* Safari */
+            } else if (specialVideo.webkitRequestFullscreen) {
                 specialVideo.webkitRequestFullscreen();
-            } else if (specialVideo.msRequestFullscreen) { /* IE11 */
+            } else if (specialVideo.msRequestFullscreen) {
                 specialVideo.msRequestFullscreen();
             }
 
-            // Putar video
             specialVideo.play();
         });
 
-        // Fungsi untuk mengembalikan web ke kondisi semula setelah video selesai
         function exitSpecialVideo() {
             specialVideo.pause();
             specialVideo.currentTime = 0;
-            specialVideo.style.display = 'none'; // Sembunyikan videonya lagi
+            specialVideo.style.display = 'none'; 
 
-            // Keluar dari mode fullscreen
             if (document.fullscreenElement || document.webkitFullscreenElement) {
                 if (document.exitFullscreen) {
                     document.exitFullscreen().catch(err => console.log(err));
-                } else if (document.webkitExitFullscreen) { /* Safari */
+                } else if (document.webkitExitFullscreen) { 
                     document.webkitExitFullscreen();
                 }
             }
-
-            // Putar kembali lagu latar
             if (bgMusic) bgMusic.play();
         }
 
-        // Deteksi jika video sudah selesai diputar
         specialVideo.addEventListener('ended', exitSpecialVideo);
 
-        // Deteksi jika user menekan tombol 'Back' atau 'Esc' secara manual saat video diputar
         document.addEventListener('fullscreenchange', () => {
             if (!document.fullscreenElement) exitSpecialVideo();
         });
