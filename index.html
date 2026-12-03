@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 22nd Birthday, My Lovely!</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= CSS (DESAIN PRO MAX & ROMANTIS) ================= */
+        :root {
+            --bg-grad-1: #1a0b1c; 
+            --bg-grad-2: #0a0810; 
+            --rose-gold: #e5989b; 
+            --blush-pink: #ffb4a2;
+            --text-main: #f8f9fa;
+            --text-muted: #d3d3d3;
+            --card-glass: rgba(255, 255, 255, 0.05); 
+            --glass-border: rgba(229, 152, 155, 0.3); 
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle at center, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' style='font-size:24px'><text y='20'>💖</text></svg>"), auto;
+        }
+
+        /* Latar Belakang & Jejak Kursor */
+        #fireworks-canvas, #love-trail-container, #floating-bg-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none !important; 
+        }
+        
+        #fireworks-canvas { z-index: 1; opacity: 0.9; }
+        #floating-bg-container { z-index: 0; }
+        #love-trail-container { z-index: 9999; }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.4;
+            animation: floatUpBg linear forwards;
+        }
+        @keyframes floatUpBg {
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .trail-love {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUpTrail 1s ease-out forwards;
+        }
+        @keyframes floatUpTrail {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* Wadah Khusus Tombol Awal */
+        #button-wrapper {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999; 
+            background-color: rgba(10, 8, 16, 0.4); 
+            backdrop-filter: blur(5px);
+        }
+
+        /* Tombol Utama (Buka Hadiah & Klik Ini Sayang) */
+        .start-button {
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #0a0810;
+            background: linear-gradient(135deg, var(--blush-pink), var(--rose-gold));
+            border: 2px dashed #ffffff; 
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(229, 152, 155, 0.5);
+            animation: pulseGlow 1.5s infinite alternate;
+            transition: transform 0.3s ease;
+        }
+
+        .start-button:hover { transform: scale(1.1); }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(229, 152, 155, 0.3); }
+            100% { box-shadow: 0 0 50px rgba(229, 152, 155, 0.8); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Judul (Hero) */
+        .hero-section { text-align: center; padding: 12vh 0 8vh; }
+        .hero-section h1 {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            font-style: italic;
+            background: linear-gradient(90deg, var(--blush-pink), var(--rose-gold), #ffffff);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 0 0 30px rgba(229, 152, 155, 0.3);
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+
+        /* Media */
+        .media-section { margin-top: 20px; }
+        .media-section h2 { text-align: center; font-family: var(--font-heading); font-size: 2.8rem; color: var(--rose-gold); margin-bottom: 40px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+        .media-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            border: 2px dashed var(--glass-border); 
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        .media-card:hover { transform: translateY(-10px); border-color: var(--rose-gold); border-style: solid; box-shadow: 0 15px 30px rgba(229, 152, 155, 0.2); }
+        .media-item { width: 100%; height: 350px; object-fit: cover; border-radius: 10px; background-color: #2b1c2b; transition: transform 0.5s ease; }
+        .media-card:hover .media-item { transform: scale(1.03); }
+
+        .long-message-section {
+            max-width: 750px; margin: 80px auto; text-align: center;
+            background: var(--card-glass); backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border); border-radius: 20px;
+            padding: 50px 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .long-message-section h2 { font-family: var(--font-heading); font-size: 2.5rem; color: var(--blush-pink); margin-top: 0; margin-bottom: 30px; }
+        .long-message-section p { font-size: 1.1rem; line-height: 2; color: var(--text-muted); margin-bottom: 20px; }
+
+        .footer { text-align: center; margin-top: 50px; padding: 20px; color: rgba(255, 255, 255, 0.3); font-size: 0.9rem; }
+
+        /* Khusus Kejutan Akhir */
+        .special-action-section {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+        
+        /* Menyembunyikan video asli di balik layar sebelum diklik */
+        #special-video {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        @media screen and (max-width: 768px) {
+            .hero-section h1 { font-size: 3.5rem; }
+            .media-item { height: 280px; }
+            .long-message-section { padding: 30px 20px; }
+            .long-message-section p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Animasi -->
+    <div id="floating-bg-container"></div>
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="love-trail-container"></div>
+    
+    <!-- Audio Lagu -->
+    <audio id="bg-music" src="ytmp3free.cc_hari-ini-hari-ulang-tahunmu-youtubemp3free.org.mp3" loop></audio>
+
+    <!-- WADAH TOMBOL AWAL -->
+    <div id="button-wrapper">
+        <button class="start-button" onclick="mulaiKejutan()">Open Your Surprise 🎁</button>
+    </div>
+
+    <div class="container">
+        <div id="main-content" style="display: none;">
+            
+            <header class="hero-section reveal">
+                <h1>❤️Happy 22nd Birthday❤️</h1>
+                <p>❤️To Asri Dewi my pacar❤️</p>
+            </header>
+
+            <section class="media-section">
+                <h2 class="reveal">Our Memories</h2>
+                
+                <div class="photo-grid">
+                    <div class="media-card reveal"><img src="p1.jpg" alt="Foto 1" class="media-item"></div>
+                    <div class="media-card reveal"><img src="p2.jpg" alt="Foto 2" class="media-item"></div>
+                    <div class="media-card reveal"><img src="p3.jpg" alt="Foto 3" class="media-item"></div>
+                    <div class="media-card reveal"><img src="p4.jpg" alt="Foto 4" class="media-item"></div>
+                    <div class="media-card reveal"><img src="p5.jpg" alt="Foto 5" class="media-item"></div>
+                    <div class="media-card reveal"><img src="p6.jpg" alt="Foto 6" class="media-item"></div>
+                </div>
+
+                <div class="video-grid">
+                    <div class="media-card reveal">
+                        <video class="media-item" autoplay muted loop playsinline><source src="vi1.mp4" type="video/mp4"></video>
+                    </div>
+                    <div class="media-card reveal">
+                        <video class="media-item" autoplay muted loop playsinline><source src="vi2.mp4" type="video/mp4"></video>
+                    </div>
+                    <div class="media-card reveal">
+                        <video class="media-item" autoplay muted loop playsinline><source src="vi3.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </section>
+
+            <section class="long-message-section reveal">
+                <h2>Untukmu Sayang...</h2>
+                <p>
+                    Selamat ulang tahun yang ke-22 sayanggkuuuu❤️. Hari ini adalah pengingat betapa beruntungnya dunia ini memilikimu, dan betapa jauh lebih beruntungnya aku bisa berada di sisi kamu sayangg. Melihatmu bertumbuh, tertawa, dan melewati segala hal sejauh ini adalah hal paling menyenangkan di hidup aku.
+                </p>
+                <p>
+                    Tahun demi tahun mungkin akan terus berganti, angka usiamu akan bertambah, tapi cintaku padamu akan selalu menemukan cara untuk tumbuh menjadi lebih besar dari sebelumnya. Semoga di usia kamu yang baru ini, setiap doa yang kamu langitkan perlahan dikabulkan. Semoga bahagia selalu mengiringi langkahmu.
+                </p>
+                <p>
+                    Aku akan selalu ada menjadi pacar terbaik kamu, pendukung utamamu, dan tempatmu pulang kapanpun kamu merasa lelah. Terima kasih sudah menjadi sosok yang luar biasa.
+                </p>
+                <p>I love you more than words can say❤️❤️❤️❤️❤️
+
+                </p>
+            </section>
+
+            <!-- TOMBOL KEJUTAN AKHIR -->
+            <section class="special-action-section reveal">
+                <button id="special-btn" class="start-button" style="margin: 0 auto;">klik ini sayangg 🎬</button>
+                
+                <!-- Video ini akan otomatis fullscreen saat tombol di atas diklik -->
+                <!-- GANTI "video-kejutan.mp4" DENGAN NAMA VIDEO FULLSCREEN ANDA -->
+                <video id="special-video" src="2026-11-29-213801194.mp4" controls playsinline></video>
+            </section>
+
+            <footer class="footer reveal">
+                <p>Crafted with endless ❤️ by Adjy</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        /* ================= JAVASCRIPT (LOGIKA & ANIMASI) ================= */
+
+        // 1. FUNGSI KLIK TOMBOL AWAL
+        function mulaiKejutan() {
+            document.getElementById('button-wrapper').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) {
+                bgMusic.play().catch(e => console.log("Lagu dicegah oleh browser"));
+            }
+            setTimeout(revealElements, 100);
+        }
+
+        // 2. LOGIKA VIDEO KEJUTAN FULLSCREEN
+        const specialBtn = document.getElementById('special-btn');
+        const specialVideo = document.getElementById('special-video');
+        const bgMusic = document.getElementById('bg-music');
+
+        specialBtn.addEventListener('click', function() {
+            // Matikan lagu latar sementara agar tidak tabrakan suara
+            if (bgMusic) bgMusic.pause();
+
+            // Tampilkan video secara sistem (agar bisa di-fullscreen)
+            specialVideo.style.display = 'block';
+
+            // Memaksa video masuk ke mode Fullscreen (Layar Penuh)
+            if (specialVideo.requestFullscreen) {
+                specialVideo.requestFullscreen();
+            } else if (specialVideo.webkitRequestFullscreen) { /* Safari */
+                specialVideo.webkitRequestFullscreen();
+            } else if (specialVideo.msRequestFullscreen) { /* IE11 */
+                specialVideo.msRequestFullscreen();
+            }
+
+            // Putar video
+            specialVideo.play();
+        });
+
+        // Fungsi untuk mengembalikan web ke kondisi semula setelah video selesai
+        function exitSpecialVideo() {
+            specialVideo.pause();
+            specialVideo.currentTime = 0;
+            specialVideo.style.display = 'none'; // Sembunyikan videonya lagi
+
+            // Keluar dari mode fullscreen
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(err => console.log(err));
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                }
+            }
+
+            // Putar kembali lagu latar
+            if (bgMusic) bgMusic.play();
+        }
+
+        // Deteksi jika video sudah selesai diputar
+        specialVideo.addEventListener('ended', exitSpecialVideo);
+
+        // Deteksi jika user menekan tombol 'Back' atau 'Esc' secara manual saat video diputar
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) exitSpecialVideo();
+        });
+        document.addEventListener('webkitfullscreenchange', () => {
+            if (!document.webkitFullscreenElement) exitSpecialVideo();
+        });
+
+
+        // 3. EFEK HUJAN LOVE DARI BAWAH
+        const bgContainer = document.getElementById('floating-bg-container');
+        const bgIcons = ['💖', '✨', '💕', '🌸', '💗'];
+        
+        function spawnBackgroundHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerText = bgIcons[Math.floor(Math.random() * bgIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 5) + 's'; 
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px'; 
+            bgContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 9000); 
+        }
+        setInterval(spawnBackgroundHeart, 400); 
+
+        // 4. SCROLL REVEAL
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', revealElements);
+
+        // 5. EFEK KURSOR LOVE
+        const trailContainer = document.getElementById('love-trail-container');
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.6) {
+                const love = document.createElement('div');
+                love.className = 'trail-love';
+                love.innerText = bgIcons[Math.floor(Math.random() * bgIcons.length)];
+                love.style.left = (e.clientX + (Math.random() - 0.5) * 20) + 'px';
+                love.style.top = (e.clientY + (Math.random() - 0.5) * 20) + 'px';
+                trailContainer.appendChild(love);
+                setTimeout(() => love.remove(), 1000);
+            }
+        });
+
+        // 6. KEMBANG API
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x; this.y = y; this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 1; 
+                this.velocity = { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed };
+                this.alpha = 1; this.friction = 0.95; this.gravity = 0.04;
+            }
+            draw() {
+                ctx.globalAlpha = this.alpha; ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2); 
+                ctx.fillStyle = this.color; ctx.fill();
+            }
+            update() {
+                this.velocity.x *= this.friction; this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x; this.y += this.velocity.y;
+                this.alpha -= 0.01;
+            }
+        }
+
+        let particles = [];
+        const colors = ['#ff4d6d', '#ffb4a2', '#ffffff', '#ffd700', '#e5989b']; 
+        
+        function createFirework(x, y) {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 50; i++) particles.push(new Particle(x, y, color)); 
+        }
+
+        setInterval(() => {
+            createFirework(Math.random() * canvas.width, Math.random() * (canvas.height / 1.5));
+        }, 800); 
+
+        function animateFireworks() {
+            requestAnimationFrame(animateFireworks);
+            ctx.fillStyle = 'rgba(26, 11, 28, 0.15)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => p.alpha <= 0 ? particles.splice(i, 1) : (p.update(), p.draw()));
+        }
+        animateFireworks();
+    </script>
+</body>
+</html>
